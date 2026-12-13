@@ -1,0 +1,274 @@
+/* Shared finishing layer for the inner pages. Loaded after each page's own styles. */
+
+/* ----- Navigation ----- */
+nav { border-bottom: 1px solid rgba(255, 210, 130, 0.14) !important; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25); }
+nav .logo { transition: opacity 0.2s ease; }
+nav .logo:hover { opacity: 0.8; }
+.theme-toggle, .icon-btn { transition: transform 0.3s ease !important; }
+.theme-toggle:hover, .icon-btn:hover { transform: rotate(18deg) scale(1.1) !important; }
+
+/* ----- Page header ----- */
+.container > h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.3rem, 6vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    text-align: center;
+    margin-top: 1rem;
+    background: linear-gradient(120deg, #ffe3a8 0%, var(--accent-1) 55%, var(--accent-2) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+body.light-mode .container > h1 {
+    background: linear-gradient(120deg, #a8650a 0%, var(--accent-1) 60%, var(--accent-2) 100%);
+    -webkit-background-clip: text; background-clip: text;
+}
+.container > .subtitle {
+    text-align: center;
+    max-width: 620px;
+    margin-left: auto; margin-right: auto;
+    font-size: 1.15rem;
+}
+.container > .subtitle::after {
+    content: '✦';
+    display: block;
+    margin: 1.1rem auto 0;
+    color: #e7b75a;
+    font-size: 0.9rem;
+    letter-spacing: 0;
+    background:
+        linear-gradient(90deg, transparent, rgba(231, 183, 90, 0.8)) left center / 70px 1px no-repeat,
+        linear-gradient(270deg, transparent, rgba(231, 183, 90, 0.8)) right center / 70px 1px no-repeat;
+    width: 190px;
+}
+
+/* ----- Cards ----- */
+.content-card {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.22);
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s ease, box-shadow 0.35s ease !important;
+}
+.content-card::before {
+    content: '';
+    position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 214, 140, 0.7), transparent);
+    opacity: 0.5;
+    transition: opacity 0.35s ease;
+}
+.content-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 210, 130, 0.38) !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 210, 130, 0.08);
+}
+.content-card:hover::before { opacity: 1; }
+.content-card h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    display: flex; align-items: center; gap: 0.7rem;
+}
+.content-card h2::before {
+    content: '';
+    width: 5px; height: 1.1em; border-radius: 3px; flex-shrink: 0;
+    background: linear-gradient(#ffe3a8, #c98d2c);
+    box-shadow: 0 0 10px rgba(231, 183, 90, 0.6);
+}
+.content-card p { line-height: 1.75; }
+
+/* ----- Highlight boxes ----- */
+.info-highlight {
+    border-left: none !important;
+    box-shadow: inset 4px 0 0 #e7b75a;
+    background: linear-gradient(90deg, rgba(231, 183, 90, 0.10), rgba(100, 200, 255, 0.06)) !important;
+}
+.info-highlight strong { color: #ffd58a; }
+body.light-mode .info-highlight strong { color: #a8650a; }
+.info-highlight a, .content-card a:not([class]) {
+    color: #ffd58a; text-decoration: none; font-weight: 600;
+    border-bottom: 1px solid rgba(255, 213, 138, 0.35);
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+.info-highlight a:hover, .content-card a:not([class]):hover { border-bottom-color: #ffd58a; }
+body.light-mode .info-highlight a, body.light-mode .content-card a:not([class]) { color: #a8650a; border-bottom-color: rgba(168, 101, 10, 0.35); }
+
+/* Soft footnote used on a few pages */
+.note-soft { margin-top: 1.6rem; color: var(--text-secondary); font-size: 0.95rem; text-align: center; }
+
+/* ----- Images & video inside cards ----- */
+.content-card img, .content-card video { border-radius: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+
+/* =====================================================================
+   2026 pass: calmer surfaces, editorial type, floating glass nav
+   ===================================================================== */
+body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI Variable Text', 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* Floating glass pill nav */
+body:not(.fullscreen) > nav {
+    top: 14px !important; left: 50% !important; right: auto !important;
+    transform: translateX(-50%);
+    width: min(1100px, calc(100% - 28px));
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    background: rgba(12, 16, 38, 0.62) !important;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    padding: 0.85rem 1.6rem !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+body.light-mode:not(.fullscreen) > nav {
+    background: rgba(255, 255, 255, 0.72) !important;
+    border-color: rgba(20, 30, 80, 0.08) !important;
+    box-shadow: 0 10px 40px rgba(30, 40, 90, 0.12);
+}
+nav .logo {
+    font-weight: 650 !important; letter-spacing: -0.2px;
+    background: none !important; -webkit-text-fill-color: currentColor !important;
+    color: #f3ead8 !important;
+}
+body.light-mode nav .logo { color: #1a1f3a !important; }
+
+/* Calm surfaces */
+.content-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 24px !important;
+    padding: clamp(1.6rem, 4vw, 2.6rem) !important;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+body.light-mode .content-card {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: rgba(20, 30, 80, 0.07) !important;
+    box-shadow: 0 20px 50px rgba(30, 40, 90, 0.08);
+}
+.content-card h2 { color: #f3ead8 !important; font-size: clamp(1.45rem, 3vw, 1.8rem) !important; }
+body.light-mode .content-card h2 { color: #1a1f3a !important; }
+.content-card h3 { color: #ffd58a !important; font-weight: 650; letter-spacing: -0.1px; }
+body.light-mode .content-card h3 { color: #a8650a !important; }
+.content-card p, .content-card li { color: rgba(232, 232, 240, 0.82); }
+body.light-mode .content-card p, body.light-mode .content-card li { color: #3b4566; }
+.content-card ul { padding-left: 1.2rem; }
+.content-card li::marker { color: #e7b75a; }
+
+
+/* Time tiles (Sunday) */
+.time-item {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 210, 130, 0.22) !important;
+    border-radius: 18px !important;
+}
+.time-label { letter-spacing: 0.18em; font-size: 0.75rem !important; opacity: 0.75; }
+.time-value {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: linear-gradient(120deg, #ffe3a8, #e7b75a);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+body.light-mode .time-value { background: linear-gradient(120deg, #a8650a, #c98d2c); -webkit-background-clip: text; background-clip: text; }
+
+/* Vertical timelines: Sunday "What to expect" and History */
+.speaker-item, .timeline-item {
+    position: relative;
+    background: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 0 1.6rem 2.2rem !important;
+}
+.speaker-item::before, .timeline-item::before {
+    content: ''; position: absolute; left: 6px; top: 0.55rem; bottom: -0.4rem; width: 1px;
+    background: linear-gradient(rgba(231, 183, 90, 0.6), rgba(231, 183, 90, 0.08));
+}
+.speaker-item:last-of-type::before, .timeline-item:last-of-type::before { display: none; }
+.speaker-item::after, .timeline-item::after {
+    content: ''; position: absolute; left: 0; top: 0.35rem; width: 13px; height: 13px; border-radius: 50%;
+    background: radial-gradient(circle, #fff3d6 0%, #e7b75a 55%, #b07a1e 100%);
+    box-shadow: 0 0 0 4px rgba(231, 183, 90, 0.12), 0 0 14px rgba(231, 183, 90, 0.6);
+}
+.speaker-date, .timeline-year {
+    font-size: 0.72rem !important; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #e7b75a !important; font-weight: 700 !important; margin-bottom: 0.2rem;
+    background: none !important; -webkit-text-fill-color: currentColor !important;
+}
+.speaker-name { font-family: Georgia, serif; font-size: 1.2rem !important; color: #f3ead8 !important; margin-bottom: 0.25rem; }
+body.light-mode .speaker-name { color: #1a1f3a !important; }
+.speaker-text, .timeline-content { color: rgba(232, 232, 240, 0.78) !important; }
+body.light-mode .speaker-text, body.light-mode .timeline-content { color: #3b4566 !important; }
+
+/* Highlight boxes: quieter */
+.info-highlight { border-radius: 16px !important; padding: 1.3rem 1.5rem !important; }
+
+/* Leadership cards */
+.leader-card {
+    background: rgba(255, 255, 255, 0.035) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 20px !important;
+    transition: transform 0.3s ease, border-color 0.3s ease !important;
+}
+.leader-card:hover { transform: translateY(-3px); border-color: rgba(255, 210, 130, 0.35) !important; }
+.leader-role { color: #f3ead8 !important; font-family: Georgia, serif; font-size: 1.15rem !important; }
+body.light-mode .leader-role { color: #1a1f3a !important; }
+.leader-name { color: #e7b75a !important; font-size: 0.85rem !important; letter-spacing: 0.04em; }
+.leader-profile { border: 2px solid rgba(255, 210, 130, 0.55) !important; }
+.expand-icon { color: #e7b75a !important; }
+
+/* Praise & Music values */
+.value-item {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-radius: 18px !important;
+}
+.value-title { color: #f3ead8 !important; }
+body.light-mode .value-title { color: #1a1f3a !important; }
+
+/* Verse of the Day card */
+.verse-card {
+    background: radial-gradient(ellipse at 50% 0%, rgba(231, 183, 90, 0.12), transparent 60%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)) !important;
+    border: 1px solid rgba(255, 210, 130, 0.25) !important;
+    border-radius: 28px !important;
+}
+.verse-text { font-size: clamp(1.4rem, 3.4vw, 2rem) !important; line-height: 1.55 !important; color: #fbf4e4 !important; }
+body.light-mode .verse-text { color: #1a1f3a !important; }
+.verse-reference { color: #e7b75a !important; letter-spacing: 0.08em; font-weight: 700; }
+.info-note { border-radius: 16px !important; border-left: none !important; box-shadow: inset 3px 0 0 #e7b75a; }
+
+/* Footer */
+.site-footer { border-top-color: rgba(255, 255, 255, 0.07) !important; }
+
+@media (max-width: 768px) {
+    body:not(.fullscreen) > nav { top: 10px !important; padding: 0.7rem 1rem !important; border-radius: 22px; }
+    nav .nav-content:not(:has(select)) { flex-direction: row !important; flex-wrap: nowrap !important; gap: 0.6rem !important; }
+    nav .nav-content:not(:has(select)) .logo { font-size: 0.95rem !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    nav .nav-content:not(:has(select)) .nav-right { flex-shrink: 0; margin: 0 !important; }
+    .container > h1 { margin-top: 0.5rem; }
+}
+
+/* Shimmer across page titles */
+.container > h1 { background-size: 220% auto !important; animation: mpbcShimmer 9s ease-in-out infinite; }
+@keyframes mpbcShimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* Cursor spotlight on cards */
+.content-card::after, .leader-card::after, .verse-card::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -200px), rgba(255, 214, 140, 0.09), transparent 60%);
+    opacity: 0; transition: opacity 0.4s ease;
+}
+.content-card:hover::after, .leader-card:hover::after, .verse-card:hover::after { opacity: 1; }
+.leader-card, .verse-card { position: relative; }
+
+/* Breathing glow behind the Verse of the Day */
+.verse-card { animation: mpbcBreathe 7s ease-in-out infinite; }
+@keyframes mpbcBreathe {
+    0%, 100% { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2), 0 0 0 rgba(231, 183, 90, 0); }
+    50%      { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2), 0 0 60px rgba(231, 183, 90, 0.18); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mpbc-aurora span, .mpbc-aurora .rays, .container > h1, .verse-card { animation: none !important; }
+}

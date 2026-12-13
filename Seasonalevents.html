@@ -226,7 +226,7 @@
                 margin-top: 8rem;
             }
         }
-    
+
         .site-footer {
             max-width: 1000px;
             margin: 3rem auto 0;
@@ -240,11 +240,13 @@
         .site-footer a { color: var(--accent-1); text-decoration: none; }
         .site-footer a:hover { text-decoration: underline; }
     </style>
+    <link rel="stylesheet" href="./base.css">
+    <link rel="stylesheet" href="./polish.css">
 </head>
 <body>
     <nav>
         <div class="nav-content">
-            <a href="./index.html" class="logo">↖ Mount Pleasant Baptist Church</a>
+            <a href="./index.html" class="logo">← Mount Pleasant Baptist Church</a>
             <div class="nav-right">
                 <button class="theme-toggle" id="themeToggle" aria-label="Switch light or dark mode">🌙</button>
             </div>
@@ -312,5 +314,6 @@
         <p>&copy; <span class="js-year">2026</span> Mount Pleasant Baptist Church. All God's blessings to you.</p>
     </footer>
     <script>document.querySelectorAll('.js-year').forEach(e => e.textContent = new Date().getFullYear());</script>
+    <script src="./site.js" defer></script>
 </body>
 </html>

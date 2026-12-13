@@ -110,7 +110,7 @@
             max-width: 800px;
             margin: 6rem auto 0;
         }
-		
+
     .image-placeholder {
             width: 100%;
             height: 250px;
@@ -123,7 +123,7 @@
             transition: all 0.3s ease;
             object-fit: cover;
         }
-		
+
         h1 {
             font-size: 2.5rem;
             margin-bottom: 1rem;
@@ -294,7 +294,7 @@
                 min-width: unset;
             }
         }
-    
+
         .site-footer {
             max-width: 1000px;
             margin: 3rem auto 0;
@@ -308,6 +308,8 @@
         .site-footer a { color: var(--accent-1); text-decoration: none; }
         .site-footer a:hover { text-decoration: underline; }
     </style>
+    <link rel="stylesheet" href="./base.css">
+    <link rel="stylesheet" href="./polish.css">
 </head>
 <body>
     <nav>
@@ -340,43 +342,47 @@
         </div>
 
         <div class="content-card">
-            <h2>About Our Service</h2>
-            <p></p>
-            
+            <h2>What to Expect</h2>
+            <p>Never been before? Here's how a Sunday morning at Mount Pleasant usually unfolds.</p>
+
             <div class="speaker-item">
-                <div class="speaker-date"></div>
-                <div class="speaker-name"></div>
-                <div class="speaker-text"></div>
+                <div class="speaker-date">10:00 AM</div>
+                <div class="speaker-name">A Warm Welcome</div>
+                <div class="speaker-text">Doors open half an hour early. You'll be greeted at the door, so come in, find a seat and settle in.</div>
             </div>
 
             <div class="speaker-item">
-                <div class="speaker-date"></div>
-                <div class="speaker-name"></div>
-                <div class="speaker-text"></div>
+                <div class="speaker-date">10:30 AM</div>
+                <div class="speaker-name">Worship Together</div>
+                <div class="speaker-text">We begin by singing songs of praise together, old hymns and new songs alike.</div>
             </div>
 
             <div class="speaker-item">
-                <div class="speaker-date"></div>
-                <div class="speaker-name"></div>
-                <div class="speaker-text"></div>
+                <div class="speaker-date">Prayer</div>
+                <div class="speaker-name">Bringing It All to God</div>
+                <div class="speaker-text">We pray for one another, for our community in Barry and for the wider world.</div>
             </div>
 
             <div class="speaker-item">
-                <div class="speaker-date"></div>
-                <div class="speaker-name"></div>
-                <div class="speaker-text"></div>
+                <div class="speaker-date">The Word</div>
+                <div class="speaker-name">Teaching from the Bible</div>
+                <div class="speaker-text">An encouraging, practical message from God's word for everyday life.</div>
             </div>
 
-            <p style="margin-top: 2rem; color: var(--text-secondary); font-size: 0.95rem;"><em>
-			</em></p>
+            <div class="speaker-item">
+                <div class="speaker-date">Families</div>
+                <div class="speaker-name">Children Are Welcome</div>
+                <div class="speaker-text">Children of all ages are welcome. Ask about our Sunday School, Whizz Kids. <a href="./groups.html">See our groups →</a></div>
+            </div>
+
+            <p class="note-soft"><em>Come as you are. There's no dress code and nothing you need to know beforehand.</em></p>
         </div>
 
         <div class="content-card">
             <h2>Baptisms</h2>
             <p>Baptism is a special moment of commitment and celebration in our faith community. If you're interested in being baptized or would like to learn more about what baptism means within our church, we'd love to talk with you.</p>
             <div class="info-highlight">
-                <strong></strong>
-           <img class="image-placeholder" src="./baptism-river.jpg" alt="A believer being baptised in a river" loading="lazy"/>            </div>
+                           <img class="image-placeholder" src="./baptism-river.jpg" alt="A believer being baptised in a river" loading="lazy"/>            </div>
             <p>Baptisms are an important part of our worship life and we celebrate this meaningful step with our whole community. If you'd like to participate or have questions, please speak with any of our pastoral team members during or after Sunday service.</p>
         </div>
 
@@ -412,5 +418,6 @@
         <p>&copy; <span class="js-year">2026</span> Mount Pleasant Baptist Church. All God's blessings to you.</p>
     </footer>
     <script>document.querySelectorAll('.js-year').forEach(e => e.textContent = new Date().getFullYear());</script>
+    <script src="./site.js" defer></script>
 </body>
 </html>

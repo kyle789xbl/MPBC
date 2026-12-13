@@ -238,7 +238,7 @@
                 padding: 2rem;
             }
         }
-    
+
         .site-footer {
             max-width: 1000px;
             margin: 3rem auto 0;
@@ -251,7 +251,20 @@
         }
         .site-footer a { color: var(--accent-1); text-decoration: none; }
         .site-footer a:hover { text-decoration: underline; }
+    
+        .verse-actions { justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin: 1.6rem 0 0.4rem; }
+        .verse-btn {
+            font: 600 0.92rem 'Segoe UI', Tahoma, sans-serif; cursor: pointer; text-decoration: none;
+            padding: 0.6rem 1.2rem; border-radius: 999px; color: #ffe3a8;
+            background: rgba(255, 210, 130, 0.08); border: 1px solid rgba(255, 210, 130, 0.45);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .verse-btn:hover { transform: translateY(-2px); background: rgba(255, 210, 130, 0.18); }
+        body.light-mode .verse-btn { color: #a8650a; border-color: rgba(214, 150, 40, 0.55); }
+        .verse-text { font-family: Georgia, 'Times New Roman', serif !important; }
     </style>
+    <link rel="stylesheet" href="./base.css">
+    <link rel="stylesheet" href="./polish.css">
 </head>
 <body>
     <nav>
@@ -264,7 +277,7 @@
     </nav>
 
     <div class="container">
-        <h1>Verse Of The Day</h1>
+        <h1>Verse of the Day</h1>
         <p class="subtitle">A word from Scripture to guide your day (ESV)</p>
 
         <div class="verse-card fade-in" id="verseCard">
@@ -272,14 +285,19 @@
             <div class="verse-text" id="verseText" style="display: none;"></div>
             <div class="verse-reference" id="verseReference" style="display: none;"></div>
             <div class="error-message" id="errorMessage" style="display: none;"></div>
+            <div class="verse-actions" id="verseActions" style="display: none;">
+                <a class="verse-btn" id="listenVerse" href="https://live.bible.is/bible/ENGESV/PSA/23" target="_blank" rel="noopener noreferrer">🎧 Listen to the chapter</a>
+                <button class="verse-btn" id="shareVerse" type="button">↗ Share this verse</button>
+            </div>
             <div class="date-display" id="dateDisplay"></div>
         </div>
 
         <div class="info-note">
-            📖 Everyone receives the same verse each day based on the date. The book is chosen by the day, and the verse by the day multiplied by the month - creating a unique daily message from the ESV!
+            📖 A hand-picked verse of hope and encouragement, chosen fresh each day. Everyone in the church family reads the same verse, so it's something to talk about together.
         </div>
     </div>
 
+    <script src="./verse.js"></script>
     <script>
         const themeToggle = document.getElementById('themeToggle');
         const body = document.body;
@@ -376,10 +394,21 @@
             themeToggle.textContent = theme === 'light' ? '🌙' : '☀️';
         });
 
+        // dailyVerses and todaysPick() come from verse.js (shared with the home page).
+
+        // Share today's verse
+        document.getElementById('shareVerse').addEventListener('click', async () => {
+            const text = `${verseText.textContent} ${verseReference.textContent} (ESV)`;
+            try {
+                if (navigator.share) { await navigator.share({ title: 'Verse of the Day', text, url: location.href }); }
+                else { await navigator.clipboard.writeText(text + ' ' + location.href); document.getElementById('shareVerse').textContent = '✓ Copied'; }
+            } catch (e) {}
+        });
+
         // Display current date
         function updateDate() {
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            const today = new Date().toLocaleDateString('en-US', options);
+            const today = new Date().toLocaleDateString('en-GB', options);
             dateDisplay.textContent = today;
         }
 
@@ -391,59 +420,29 @@
                 verseReference.style.display = 'none';
                 errorMessage.style.display = 'none';
 
-                const now = new Date();
-                const day = now.getDate();
-                const month = now.getMonth() + 1;
-                
-                // Book selection: use day to pick a book
-                const bookIndex = day % bibleBooks.length;
-                const book = bibleBooks[bookIndex];
-                
+                const [bookName, chapterNum, range] = todaysPick();
+                const book = bibleBooks.find(b => b.name === bookName);
+                if (!book) throw new Error('Unknown book ' + bookName);
                 const url = `https://raw.githubusercontent.com/bobuk/holybooks/master/EN/${book.testament}/${book.abbr}/ESV.json`;
-                
                 const response = await fetch(url);
-                
-                if (!response.ok) {
-                    throw new Error('Failed to fetch book');
-                }
-
+                if (!response.ok) throw new Error('Failed to fetch book');
                 const bookData = await response.json();
-                
-                // The structure has a 'text' property that is an array of chapters
-                if (!bookData.text || !Array.isArray(bookData.text) || bookData.text.length === 0) {
-                    throw new Error('No chapters found');
-                }
-                
-                const chapters = bookData.text;
-                
-                // Select chapter based on day * month, but within actual range
-                const chapterIndex = ((day * month) % chapters.length);
-                const chapter = chapters[chapterIndex];
-                
-                if (!chapter || !chapter.text || !Array.isArray(chapter.text) || chapter.text.length === 0) {
-                    throw new Error('No verses found in chapter');
-                }
-                
-                // Select verse based on day + month, but within actual range
-                const verseIndex = ((day + month) % chapter.text.length);
-                const verse = chapter.text[verseIndex];
-                
-                if (!verse || !verse.text) {
-                    throw new Error('Verse not found');
-                }
-                
-                // Extract chapter number and verse number from the data
-                // Chapter name is like "1 Peter 5", extract just the number
-                const chapterNumMatch = chapter.name.match(/(\d+)$/);
-                const chapterNum = chapterNumMatch ? chapterNumMatch[1] : (chapterIndex + 1);
-                
-                // Verse ID format varies, extract just the number
-                const verseNum = verse.ID;
-                
-                // Display the verse
-                verseText.textContent = `"${verse.text}"`;
-                verseReference.textContent = `${book.name} ${chapterNum}:${verseNum}`;
-                
+                const chapter = bookData.text && bookData.text[chapterNum - 1];
+                if (!chapter || !chapter.text) throw new Error('Chapter not found');
+                const [from, to] = range.split('-').map(Number);
+                const last = to || from;
+                const lines = chapter.text.filter(v => { const n = parseInt(String(v.ID), 10); return n >= from && n <= last; });
+                if (!lines.length) throw new Error('Verse not found');
+                let passage = lines.map(v => v.text.trim()).join(' ');
+                passage = passage.charAt(0).toUpperCase() + passage.slice(1);
+
+                verseText.textContent = `“${passage}”`;
+                verseReference.textContent = `${book.name} ${chapterNum}:${range}`;
+                const listen = document.getElementById('listenVerse');
+                if (listen) listen.href = `https://live.bible.is/bible/ENGESV/${book.abbr}/${chapterNum}`;
+                const actions = document.getElementById('verseActions');
+                if (actions) actions.style.display = 'flex';
+
                 spinner.style.display = 'none';
                 verseText.style.display = 'block';
                 verseReference.style.display = 'block';
@@ -457,7 +456,7 @@
                 spinner.style.display = 'none';
                 errorMessage.textContent = 'Unable to load today\'s verse. Trying fallback...';
                 errorMessage.style.display = 'block';
-                
+
                 // Retry with a fallback verse
                 setTimeout(() => {
                     fetchFallbackVerse();
@@ -471,17 +470,17 @@
                 const url = 'https://raw.githubusercontent.com/bobuk/holybooks/master/EN/NT/JHN/ESV.json';
                 const response = await fetch(url);
                 const bookData = await response.json();
-                
+
                 if (bookData.text && bookData.text.length > 0) {
                     // Find John chapter 3
                     const chapter3 = bookData.text.find(ch => ch.name && ch.name.includes('John 3'));
-                    
+
                     if (chapter3 && chapter3.text) {
                         const verse16 = chapter3.text.find(v => v.ID && v.ID.includes('16'));
                         if (verse16) {
                             verseText.textContent = `"${verse16.text}"`;
                             verseReference.textContent = 'John 3:16';
-                            
+
                             errorMessage.style.display = 'none';
                             verseText.style.display = 'block';
                             verseReference.style.display = 'block';
@@ -503,7 +502,7 @@
             const now = new Date();
             const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
             const timeUntilMidnight = tomorrow - now;
-            
+
             setTimeout(() => {
                 updateDate();
                 fetchDailyVerse();
@@ -520,5 +519,6 @@
         <p>&copy; <span class="js-year">2026</span> Mount Pleasant Baptist Church. All God's blessings to you.</p>
     </footer>
     <script>document.querySelectorAll('.js-year').forEach(e => e.textContent = new Date().getFullYear());</script>
+    <script src="./site.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,62 @@
+/* Shared by every page: selection colour, scroll progress, back-to-top, living background. */
+
+::selection { background: rgba(231, 183, 90, 0.45); color: #fff; }
+body.light-mode ::selection { background: rgba(214, 150, 40, 0.3); color: #1a1f3a; }
+
+/* ----- Scroll progress + back to top (created by site.js) ----- */
+.mpbc-progress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 2000;
+    background: linear-gradient(90deg, #ffe3a8, #c98d2c);
+    box-shadow: 0 0 8px rgba(231, 183, 90, 0.8);
+    pointer-events: none;
+}
+.mpbc-top {
+    position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 1500;
+    width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 210, 130, 0.5);
+    background: rgba(15, 20, 45, 0.85); color: #ffd58a; font-size: 1.2rem; cursor: pointer;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    opacity: 0; transform: translateY(12px); pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.mpbc-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.mpbc-top:hover { background: rgba(231, 183, 90, 0.2); }
+body.light-mode .mpbc-top { background: rgba(255, 255, 255, 0.9); color: #a8650a; }
+
+/* =====================================================================
+   Living backgrounds (layers are created by site.js)
+   ===================================================================== */
+.mpbc-aurora { position: fixed; inset: -10vmax; z-index: -2; pointer-events: none; overflow: hidden; }
+.mpbc-aurora span {
+    position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.55;
+    will-change: transform; animation: mpbcFloat 34s ease-in-out infinite alternate;
+}
+.mpbc-aurora .a1 { width: 55vmax; height: 55vmax; left: 5%;  top: -5%; background: radial-gradient(circle, rgba(231, 183, 90, 0.30), transparent 65%); }
+.mpbc-aurora .a2 { width: 60vmax; height: 60vmax; right: -5%; top: 20%; background: radial-gradient(circle, rgba(100, 160, 255, 0.24), transparent 65%); animation-duration: 42s; animation-delay: -12s; }
+.mpbc-aurora .a3 { width: 50vmax; height: 50vmax; left: 25%; bottom: -10%; background: radial-gradient(circle, rgba(167, 139, 250, 0.22), transparent 65%); animation-duration: 38s; animation-delay: -22s; }
+.mpbc-aurora .rays {
+    position: absolute; left: 50%; top: -30vmax; width: 140vmax; height: 140vmax; margin-left: -70vmax;
+    border-radius: 50%; filter: blur(6px); opacity: 0.5;
+    background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 226, 160, 0.07) 0deg 4deg, transparent 4deg 14deg);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 42%);
+            mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 42%);
+    animation: mpbcSpin 160s linear infinite;
+}
+.mpbc-aurora .grain {
+    position: absolute; inset: 0; opacity: 0.05; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body.light-mode .mpbc-aurora span { opacity: 0.45; }
+body.light-mode .mpbc-aurora .a1 { background: radial-gradient(circle, rgba(240, 190, 100, 0.35), transparent 65%); }
+body.light-mode .mpbc-aurora .rays { opacity: 0.25; filter: blur(4px) invert(0.6) sepia(1); }
+@keyframes mpbcFloat {
+    0%   { transform: translate(0, 0) scale(1); }
+    33%  { transform: translate(8vmax, 6vmax) scale(1.12); }
+    66%  { transform: translate(-6vmax, 10vmax) scale(0.92); }
+    100% { transform: translate(4vmax, -6vmax) scale(1.06); }
+}
+@keyframes mpbcSpin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .mpbc-aurora span, .mpbc-aurora .rays { animation: none !important; }
+}

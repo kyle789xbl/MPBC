@@ -304,7 +304,7 @@
                 grid-template-columns: 1fr;
             }
         }
-    
+
         .site-footer {
             max-width: 1000px;
             margin: 3rem auto 0;
@@ -318,6 +318,8 @@
         .site-footer a { color: var(--accent-1); text-decoration: none; }
         .site-footer a:hover { text-decoration: underline; }
     </style>
+    <link rel="stylesheet" href="./base.css">
+    <link rel="stylesheet" href="./polish.css">
 </head>
 <body>
     <nav>
@@ -336,7 +338,7 @@
         <div class="content-card">
             <h2>Our Mission & Vision</h2>
             <p>At Mount Pleasant Baptist Church, our mission is to know Jesus better and to make Him better known, so that Cadoxton and the world might be transformed through His love.</p>
-            
+
             <div class="info-highlight">
                 <strong>Our Vision</strong>
                 We are committed to creating a welcoming community where people can grow in faith, serve one another, and reach out to our local area with the hope and love of Jesus Christ.
@@ -465,7 +467,7 @@
         <div class="content-card">
             <h2>Baptist Union Connection</h2>
             <p>Mount Pleasant Baptist Church is proud to be part of the Baptist Union of Great Britain, a fellowship of churches united in mission and faith.</p>
-            
+
             <div class="info-highlight">
                 <strong>Learn More</strong>
                 For more information about the Baptist Union and our broader church family, visit: <a href="https://www.baptist.org.uk/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-1); text-decoration: none;">www.baptist.org.uk</a>
@@ -475,7 +477,7 @@
         <div class="content-card">
             <h2>Contact Our Leadership</h2>
             <p>If you have questions or would like to connect with our leadership team, please feel free to reach out:</p>
-            
+
             <div class="info-highlight">
                 <strong>Church Leadership</strong>
                 Message us on our Facebook page or speak to us on a Sunday.<br>
@@ -492,13 +494,13 @@
             const themeToggle = document.getElementById('themeToggle');
             const body = document.body;
             const currentTheme = localStorage.getItem('theme') || 'dark';
-            
+
             if (currentTheme === 'light') {
                 body.classList.add('light-mode');
-                themeToggle.textContent = '☀️';
+                themeToggle.textContent = '🌙';
             } else {
                 body.classList.remove('light-mode');
-                themeToggle.textContent = '🌙';
+                themeToggle.textContent = '☀️';
             }
         }
 
@@ -506,11 +508,11 @@
         function toggleTheme() {
             const body = document.body;
             const themeToggle = document.getElementById('themeToggle');
-            
+
             body.classList.toggle('light-mode');
             const theme = body.classList.contains('light-mode') ? 'light' : 'dark';
             localStorage.setItem('theme', theme);
-            themeToggle.textContent = theme === 'light' ? '☀️' : '🌙';
+            themeToggle.textContent = theme === 'light' ? '🌙' : '☀️';
         }
 
         // Set up theme toggle button
@@ -523,7 +525,7 @@
         function toggleBio(element) {
             const card = element.classList.contains('leader-card') ? element : element.closest('.leader-card');
             const bio = card.querySelector('.leader-bio');
-            
+
             card.classList.toggle('expanded');
             bio.classList.toggle('active');
         }
@@ -535,5 +537,6 @@
         <p>&copy; <span class="js-year">2026</span> Mount Pleasant Baptist Church. All God's blessings to you.</p>
     </footer>
     <script>document.querySelectorAll('.js-year').forEach(e => e.textContent = new Date().getFullYear());</script>
+    <script src="./site.js" defer></script>
 </body>
 </html>
