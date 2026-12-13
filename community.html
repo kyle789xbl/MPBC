@@ -4,6 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Community - Mount Pleasant Baptist Church</title>
+    <meta name="description" content="How Mount Pleasant Baptist Church serves Barry: playgroup, Vale Foodbank support and community outreach.">
+    <meta name="theme-color" content="#0a0e27">
+    <link rel="icon" type="image/png" href="./logo.png">
+    <link rel="apple-touch-icon" href="./logo.png">
+    <link rel="canonical" href="https://mountpleasntbarry.co.uk/community.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mount Pleasant Baptist Church">
+    <meta property="og:title" content="Community - Mount Pleasant Baptist Church">
+    <meta property="og:description" content="How Mount Pleasant Baptist Church serves Barry: playgroup, Vale Foodbank support and community outreach.">
+    <meta property="og:url" content="https://mountpleasntbarry.co.uk/community.html">
+    <meta property="og:image" content="https://mountpleasntbarry.co.uk/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         * {
             margin: 0;
@@ -213,6 +225,19 @@
                 margin-top: 8rem;
             }
         }
+    
+        .site-footer {
+            max-width: 1000px;
+            margin: 3rem auto 0;
+            padding: 2rem 1rem 0.5rem;
+            border-top: 1px solid var(--card-border);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+        .site-footer a { color: var(--accent-1); text-decoration: none; }
+        .site-footer a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -220,7 +245,7 @@
         <div class="nav-content">
             <a href="./index.html" class="logo">← Mount Pleasant Baptist Church</a>
             <div class="nav-right">
-                <button class="theme-toggle" id="themeToggle">🌙</button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Switch light or dark mode">🌙</button>
             </div>
         </div>
     </nav>
@@ -238,16 +263,16 @@
         <div class="content-card">
             <h2>Community Groups</h2>
 			<div class="info-highlight">
-                <strong>Mount Pleasant Playgroup:</strong> <a href="https://www.facebook.com/share/19xJ876217/?mibextid=wwXIfr">https://www.facebook.com/share/19xJ876217/?mibextid=wwXIfr</a>
+                <strong>Mount Pleasant Playgroup:</strong> <a href="https://www.facebook.com/share/19xJ876217/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Visit on Facebook →</a>
             </div>
             <div class="info-highlight">
-                <strong>Vale Food Bank:</strong> <a href=" https://www.facebook.com/share/1STS1myBRp/?mibextid=wwXIfr"> https://www.facebook.com/share/1STS1myBRp/?mibextid=wwXIfr </a>
+                <strong>Vale Food Bank:</strong> <a href="https://www.facebook.com/share/1STS1myBRp/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Visit on Facebook →</a>
             </div>
             <div class="info-highlight">
-                <strong>Cadogs Corner:</strong> <a href=" https://www.facebook.com/share/1AENvAYc6h/?mibextid=wwXIfr">https://www.facebook.com/share/1AENvAYc6h/?mibextid=wwXIfr</a>
+                <strong>Cadogs Corner:</strong> <a href="https://www.facebook.com/share/1AENvAYc6h/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Visit on Facebook →</a>
             </div>
             <div class="info-highlight">
-                <strong>Water aid:</strong> <a href="https://www.wateraid.org/uk/">https://www.wateraid.org/uk/</a>
+                <strong>Water aid:</strong> <a href="https://www.wateraid.org/uk/" target="_blank" rel="noopener noreferrer">Visit website →</a>
             </div>
         </div>
 
@@ -265,6 +290,7 @@
     <p><em>Donations can be brought to Sunday Service or to Coffee Break 10am every Monday.</em></p>
     <p><strong>Thank you for all your donations!</strong></p>
 </div>
+    </div>
 
 
     <script>
@@ -286,5 +312,12 @@
             themeToggle.textContent = theme === 'light' ? '🌙' : '☀️';
         });
     </script>
+
+    <footer class="site-footer">
+        <p><strong>Mount Pleasant Baptist Church</strong> · Mount Pleasant, Barry, Vale of Glamorgan, CF63 2HE</p>
+        <p>Sunday service 10:30am · <a href="./index.html">Home</a> · <a href="./sundayservice.html">Visit us</a> · <a href="https://www.facebook.com/mountpleasantbaptistcadoxton?locale=en_GB" target="_blank" rel="noopener noreferrer">Facebook</a></p>
+        <p>&copy; <span class="js-year">2026</span> Mount Pleasant Baptist Church. All God's blessings to you.</p>
+    </footer>
+    <script>document.querySelectorAll('.js-year').forEach(e => e.textContent = new Date().getFullYear());</script>
 </body>
 </html>

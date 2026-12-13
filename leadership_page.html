@@ -4,6 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leadership - Mount Pleasant Baptist Church</title>
+    <meta name="description" content="The ministries and teams that serve at Mount Pleasant Baptist Church, Barry.">
+    <meta name="theme-color" content="#0a0e27">
+    <link rel="icon" type="image/png" href="./logo.png">
+    <link rel="apple-touch-icon" href="./logo.png">
+    <link rel="canonical" href="https://mountpleasntbarry.co.uk/leadership_page.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mount Pleasant Baptist Church">
+    <meta property="og:title" content="Leadership - Mount Pleasant Baptist Church">
+    <meta property="og:description" content="The ministries and teams that serve at Mount Pleasant Baptist Church, Barry.">
+    <meta property="og:url" content="https://mountpleasntbarry.co.uk/leadership_page.html">
+    <meta property="og:image" content="https://mountpleasntbarry.co.uk/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         * {
             margin: 0;
@@ -291,6 +303,19 @@
                 grid-template-columns: 1fr;
             }
         }
+    
+        .site-footer {
+            max-width: 1000px;
+            margin: 3rem auto 0;
+            padding: 2rem 1rem 0.5rem;
+            border-top: 1px solid var(--card-border);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+        .site-footer a { color: var(--accent-1); text-decoration: none; }
+        .site-footer a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -298,7 +323,7 @@
         <div class="nav-content">
             <a href="./index.html" class="logo">← Mount Pleasant Baptist Church</a>
             <div class="nav-right">
-                <button class="theme-toggle" id="themeToggle">🌙</button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Switch light or dark mode">🌙</button>
             </div>
         </div>
     </nav>
@@ -325,11 +350,11 @@
                 <div class="leader-card" onclick="toggleBio(this)">
                     <div class="leader-header">
                         <div class="leader-profile">
-                            <img src="./images/Youth-Leaders.png" alt="Youth Leaders">
+                            <span class="leader-icon" role="img" aria-label="Youth Leaders">🧑‍🤝‍🧑</span>
                         </div>
                         <div class="leader-info">
-                            <div class="leader-role">Empty</div>
-                            <div class="leader-name">Empty</div>
+                            <div class="leader-role">Youth Leaders</div>
+                            <div class="leader-name">Volunteers welcome</div>
                         </div>
                         <div class="expand-icon">▼</div>
                     </div>
@@ -341,11 +366,11 @@
                 <div class="leader-card" onclick="toggleBio(this)">
                     <div class="leader-header">
                         <div class="leader-profile">
-                            <img src="./images/Sunday-School.png" alt="Sunday School">
+                            <span class="leader-icon" role="img" aria-label="Sunday School">📖</span>
                         </div>
                         <div class="leader-info">
-                            <div class="leader-role">Empty</div>
-                            <div class="leader-name">Empty</div>
+                            <div class="leader-role">Sunday School</div>
+                            <div class="leader-name">Volunteers welcome</div>
                         </div>
                         <div class="expand-icon">▼</div>
                     </div>
@@ -357,11 +382,11 @@
                 <div class="leader-card" onclick="toggleBio(this)">
                     <div class="leader-header">
                         <div class="leader-profile">
-                            <img src="./images/Worship-Team.png" alt="Worship Team">
+                            <span class="leader-icon" role="img" aria-label="Worship Team">🎵</span>
                         </div>
                         <div class="leader-info">
-                            <div class="leader-role">Empty</div>
-                            <div class="leader-name">Empty</div>
+                            <div class="leader-role">Worship Team</div>
+                            <div class="leader-name">Volunteers welcome</div>
                         </div>
                         <div class="expand-icon">▼</div>
                     </div>
@@ -373,11 +398,11 @@
                 <div class="leader-card" onclick="toggleBio(this)">
                     <div class="leader-header">
                         <div class="leader-profile">
-                            <img src="./images/Deacons.png" alt="Deacons">
+                            <span class="leader-icon" role="img" aria-label="Deacons">🤝</span>
                         </div>
                         <div class="leader-info">
-                            <div class="leader-role">Empty</div>
-                            <div class="leader-name">Empty</div>
+                            <div class="leader-role">Deacons</div>
+                            <div class="leader-name">Volunteers welcome</div>
                         </div>
                         <div class="expand-icon">▼</div>
                     </div>
@@ -389,11 +414,11 @@
                 <div class="leader-card" onclick="toggleBio(this)">
                     <div class="leader-header">
                         <div class="leader-profile">
-                            <img src="./images/Elders.png" alt="Elders">
+                            <span class="leader-icon" role="img" aria-label="Elders">🕊️</span>
                         </div>
                         <div class="leader-info">
-                            <div class="leader-role">Empty</div>
-                            <div class="leader-name">Empty</div>
+                            <div class="leader-role">Elders</div>
+                            <div class="leader-name">Volunteers welcome</div>
                         </div>
                         <div class="expand-icon">▼</div>
                     </div>
@@ -405,11 +430,11 @@
                 <div class="leader-card" onclick="toggleBio(this)">
                     <div class="leader-header">
                         <div class="leader-profile">
-                            <img src="./images/Pastoral-Care.png" alt="Pastoral Care">
+                            <span class="leader-icon" role="img" aria-label="Pastoral Care">💙</span>
                         </div>
                         <div class="leader-info">
-                            <div class="leader-role">Empty</div>
-                            <div class="leader-name">Empty</div>
+                            <div class="leader-role">Pastoral Care</div>
+                            <div class="leader-name">Volunteers welcome</div>
                         </div>
                         <div class="expand-icon">▼</div>
                     </div>
@@ -421,11 +446,11 @@
                 <div class="leader-card" onclick="toggleBio(this)">
                     <div class="leader-header">
                         <div class="leader-profile">
-                            <img src="./images/Childrens-Ministry.png" alt="Children's Ministry">
+                            <span class="leader-icon" role="img" aria-label="Children's Ministry">🧸</span>
                         </div>
                         <div class="leader-info">
-                            <div class="leader-role">Empty</div>
-                            <div class="leader-name">Empty</div>
+                            <div class="leader-role">Children's Ministry</div>
+                            <div class="leader-name">Volunteers welcome</div>
                         </div>
                         <div class="expand-icon">▼</div>
                     </div>
@@ -502,5 +527,12 @@
             bio.classList.toggle('active');
         }
     </script>
+
+    <footer class="site-footer">
+        <p><strong>Mount Pleasant Baptist Church</strong> · Mount Pleasant, Barry, Vale of Glamorgan, CF63 2HE</p>
+        <p>Sunday service 10:30am · <a href="./index.html">Home</a> · <a href="./sundayservice.html">Visit us</a> · <a href="https://www.facebook.com/mountpleasantbaptistcadoxton?locale=en_GB" target="_blank" rel="noopener noreferrer">Facebook</a></p>
+        <p>&copy; <span class="js-year">2026</span> Mount Pleasant Baptist Church. All God's blessings to you.</p>
+    </footer>
+    <script>document.querySelectorAll('.js-year').forEach(e => e.textContent = new Date().getFullYear());</script>
 </body>
 </html>
